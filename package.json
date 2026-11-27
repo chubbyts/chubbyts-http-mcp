@@ -1,0 +1,81 @@
+{
+  "name": "@chubbyts/chubbyts-http-mcp",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A MCP (Model Context Protocol) server adapter for @chubbyts/chubbyts-http-types.",
+  "keywords": [
+    "chubbyts",
+    "http",
+    "mcp",
+    "model-context-protocol",
+    "adapter",
+    "handler",
+    "oauth",
+    "oidc"
+  ],
+  "author": "Dominik Zogg",
+  "license": "MIT",
+  "repository": "chubbyts/chubbyts-http-mcp",
+  "scripts": {
+    "build": "rm -Rf dist && tsc",
+    "cs-fix": "prettier --write src tests",
+    "cs": "prettier --check src tests",
+    "infection": "stryker run",
+    "lint-fix": "oxlint --fix src tests vitest.config.ts",
+    "lint": "oxlint src tests vitest.config.ts",
+    "prepare": "pnpm run build",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit -p tests"
+  },
+  "prettier": {
+    "printWidth": 120,
+    "tabWidth": 2,
+    "singleQuote": true,
+    "trailingComma": "all"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.js",
+      "default": "./dist/*.js"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@chubbyts/chubbyts-http-fetch": "^1.0.1",
+    "@chubbyts/chubbyts-http-types": "^4.3.1"
+  },
+  "peerDependencies": {
+    "@modelcontextprotocol/server": "^2.4.0"
+  },
+  "devDependencies": {
+    "@chubbyts/chubbyts-framework": "^4.2.1",
+    "@chubbyts/chubbyts-framework-router-path-to-regexp": "^4.2.0",
+    "@chubbyts/chubbyts-function-mock": "^2.4.1",
+    "@chubbyts/chubbyts-http": "^3.2.1",
+    "@chubbyts/chubbyts-http-node": "^1.2.1",
+    "@chubbyts/chubbyts-http-oidc": "^1.1.1",
+    "@chubbyts/chubbyts-oxlint": "^1.0.3",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@types/node": "^26.6.6",
+    "@vitest/coverage-v8": "^5.1.1",
+    "jose": "^6.2.18",
+    "oxlint": "^1.95.0",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1",
+    "zod": "^4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
+}
